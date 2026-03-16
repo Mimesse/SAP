@@ -1,0 +1,108 @@
+SAP 
+
+O que é o módulo MM? 
+
+Responsável pela gestão de materiais e compras dentro de uma empresa. Faz parte do SAP ERP (S/4HANA) Fundamental para controle de estoques, aquisições de bens e processos logísticos internos. 
+
+Principais Funções 
+
+Gestão de Materiais (Master Data) -> Manutenção de Cadastros -> Inclui cadastro de materiais, unidades de medidas, grupos de mercadorias e fornecedores. 
+
+Compras (Purchasing) -> Processo de aquisição de bens e servições -> Desde requisição de compras (PR), pedidos (PO), cotações e contratos com fornecedores. 
+
+Entrada de Mercadorias (Goods Receipt) -> Recebimento de Materiais -> Confirma recebimento físico dos materiais comprados. Gera movimentação de estoque e pode disparar verificação de qualidade. 
+
+Saída de Mercadorias (Good Issue) -> Consumo ou Transferência - Baixa de estoque por consumo interno, produção, venda ou transferência entre centros. 
+
+Avaliação de Estoque (Valuation) -> Controle Financeiro do Estoque -> Gerencia preços de materiais, contabilização de movimentações, métodos de valorização (preço médio, FIFO, etc) 
+
+Verificação de Faturas (Invoice Verification) -> Conciliação com contas a pagar -> Confronta pedidos de compras, entradas de mercadorias e fatura dos fornecedores. 
+
+Gestão de Estoque (Inventory Management) -> Controle dos níveis de estoque -> Movimentações, transferências, ajustes, inventário físico. 
+
+Análise de Fornecedores e Compras - Relatórios e KPIs -> Relatórios para análise de performance de compras, histórico de fornecedores, preços, volumes e etc. 
+
+Fluxo Típico SAP MM 
+
+Solicitação de Compra -> PR - Purchase Requisition 
+
+Cotação e Seleção do Fornecedor -> RFQ - Request for Quotation 
+
+Compra -> PO - Purchase Order 
+
+Recebimento -> Entrada/Recebimento de Mercadoria -> Goods Receipt 
+
+Faturamento -> Entrada de Nota Fiscal (Invoice) 
+
+Pagamento - Feito via modulo FI.
+
+
+Dados Mestre
+
+Exemplo de Materiais:
+
+Matéria-prima (ROH): usada na produção de outros produtos.
+
+Produto acabado (FERT): pronto para ser vendido. 
+
+Serviço (DIEN): não é um item físico, mas pode ser comprado e registrado 
+
+Material de embalagem (VERP): como caixas ou paletes. 
+
+Material de consumo (NLAG): consumido internamente e não são estocados. 
+
+Por que são importantes: 
+
+Todo movimento de mercadoria SAP precisa de um material. 
+
+Um código de material (número do material) é usado para identificar e rastrear cada item.
+
+Os dados de material definem como ele será tratado nos módulos MM, SD, PP, WM, FI, etc. 
+
+
+Fluxo de Compras 
+
+1° - Determiação de Necessidades 
+
+2° - Determinação de Fonte de Suprimento
+
+3° - Seleção de Fornecedor 
+
+4° - Processamento do Pedido de Compra 
+
+5° - Controle de Pedidos 
+
+6° - Entrada de Mercadorias 
+
+7° - Revisão de Fatura 
+
+8° - Pagamento 
+
+
+Gestão de Estoque e Movimentação 
+
+Entrada de Material: 
+
+É o processo de registrar no sistema o recebimento físico de mercadorias vindas de um fornecedor, transferência de outro centro, produção interna ou devolução. Esse processo é feito principalmente no Módulo MM, e é fundamental do ciclo de Compras e Logística. 
+
+É o momento em que o SAP oficialmente reconhece que um material entrou no estoque da empresa. 
+
+O sistema atualiza automaticamente: 
+
+O estoque físico 
+O estoque contábil (valor do material) 
+Os documentos logísticos e financeiros (Pedido de Compra, Ordem de Produção, etc). 
+
+Exemplo de fluxo de compras: 
+
+Pedido de compras (ME21N);
+Fornecedor envia o material;
+Empresa recebe o material fisicamente;
+Entrada de material (via transação MIGO);
+
+Fluxo Padrão: 
+
+1 - Requisição de Compras (ME51N) 
+2 - Pedido de Compras (ME21N) 
+3 - Entrada de Mercadoria (MIGO - mov. 101)
+4 - Lançamento da Nota Fiscal (MIRO) - Etapa de Faturamento.
